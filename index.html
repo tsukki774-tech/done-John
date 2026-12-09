@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>3D カーチェイス鬼ごっこ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ロビー画面 -->
+    <div id="lobby-overlay" class="overlay">
+        <div class="lobby-card">
+            <h1>🏎️ 3D カーチェイス鬼ごっこ</h1>
+            <p class="subtitle">PC・スマホ対応！友達とルームコードを共有して対戦</p>
+
+            <div class="input-group">
+                <label for="player-name">プレイヤー名</label>
+                <input type="text" id="player-name" placeholder="名前を入力 (例: タロウ)" maxlength="12">
+            </div>
+
+            <div class="lobby-actions">
+                <button id="create-room-btn" class="btn primary">新しいルームを作る</button>
+                <div class="divider">または</div>
+                <div class="join-box">
+                    <input type="text" id="room-code-input" placeholder="4桁コード" maxlength="4">
+                    <button id="join-room-btn" class="btn secondary">参加する</button>
+                </div>
+            </div>
+
+            <p id="error-message" class="error-msg"></p>
+
+            <div class="controls-guide">
+                <h3>操作方法</h3>
+                <ul>
+                    <li><strong>PC</strong> : WASD / 矢印キー + Space(ブースト)</li>
+                    <li><strong>スマホ</strong> : 画面下のタッチボタンで操作</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ゲーム内HUD -->
+    <div id="hud" class="hidden">
+        <div class="hud-top">
+            <div class="room-badge">
+                <span class="label-text">ROOM:</span>
+                <span id="display-room-code">----</span>
+                <button id="copy-code-btn" title="コピー">📋</button>
+            </div>
+            <div id="status-banner" class="status-banner runner">
+                あなたは【逃走者】です！
+            </div>
+            <div class="timer-box">
+                <span id="timer-display">03:00</span>
+            </div>
+        </div>
+
+        <div id="announcement" class="announcement hidden"></div>
+
+        <!-- スコアボード -->
+        <div class="scoreboard">
+            <h4>スコア</h4>
+            <ul id="player-list"></ul>
+        </div>
+
+        <!-- ミニマップ -->
+        <canvas id="minimap" width="140" height="140"></canvas>
+
+        <!-- スピードメーター & ブースト -->
+        <div class="hud-meters">
+            <div class="boost-container">
+                <span>BOOST</span>
+                <div class="boost-bar-bg">
+                    <div id="boost-bar" class="boost-bar"></div>
+                </div>
+            </div>
+            <div class="speedometer">
+                <span id="speed-value">0</span> <small>km/h</small>
+            </div>
+        </div>
+
+        <!-- スマホ用タッチコントローラー -->
+        <div id="mobile-controls" class="mobile-controls">
+            <!-- 左側：ハンドル操作 -->
+            <div class="control-group left-controls">
+                <button id="btn-left" class="touch-btn steer-btn" aria-label="左">◀</button>
+                <button id="btn-right" class="touch-btn steer-btn" aria-label="右">▶</button>
+            </div>
+
+            <!-- 右側：アクセル・ブレーキ・ブースト・ドリフト -->
+            <div class="control-group right-controls">
+                <div class="sub-actions">
+                    <button id="btn-drift" class="touch-btn action-btn drift">DRIFT</button>
+                    <button id="btn-boost" class="touch-btn action-btn boost">BOOST</button>
+                </div>
+                <div class="pedals">
+                    <button id="btn-brake" class="touch-btn pedal-btn brake">後退</button>
+                    <button id="btn-gas" class="touch-btn pedal-btn gas">アクセル</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- リザルト画面 -->
+        <div id="result-overlay" class="overlay hidden">
+            <div class="lobby-card">
+                <h2>🏁 タイムアップ！</h2>
+                <div id="final-rankings" class="rankings"></div>
+                <button id="restart-btn" class="btn primary">もう一度遊ぶ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Three.js & Socket.io -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+            }
+        }
+    </script>
+    <script type="module" src="game.js"></script>
+</body>
+</html>
